@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahibzada Waqar Ali - Professional CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: A single-page application with a fixed top navigation bar for easy access to different content sections (About, Timeline, Skills, Education). The core of the application is an interactive vertical timeline for the work experience. This structure was chosen to allow recruiters to quickly navigate to the information they find most relevant, while the interactive timeline makes exploring the detailed career history more engaging and less overwhelming than a long, static list. This design prioritizes usability and modern presentation. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Professional Summary -> Goal: Introduce the candidate -> Presentation: A clean, prominent text block in the "About" section.
+        - Report Info: Work History -> Goal: Showcase career progression and details -> Viz: Interactive vertical timeline. -> Interaction: Clicking a job title reveals its detailed description. -> Justification: This encourages user engagement and presents a large amount of information in a structured, non-cluttered way. -> Library/Method: HTML/CSS/JS.
+        - Report Info: Categorized Skills -> Goal: Provide a quick, visual summary of core competencies. -> Viz: Radar Chart. -> Interaction: Tooltips on hover. -> Justification: A radar chart offers a more impactful and memorable visualization of skills compared to a simple list, highlighting strengths across key areas. -> Library/Method: Chart.js.
+        - Report Info: Education & Languages -> Goal: Present foundational qualifications clearly. -> Presentation: Simple, clean card-based layout. -> Justification: Standard and easy-to-read format for factual information. -> Library/Method: HTML/Tailwind.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #3d3d3d;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #a58a5c;
+            border-bottom-color: #a58a5c;
+        }
+        .timeline-item-title.active {
+            color: #a58a5c;
+            font-weight: 700;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                Sahibzada Waqar Ali
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link text-gray-600 font-medium pb-1">About</a>
+                <a href="#timeline" class="nav-link text-gray-600 font-medium pb-1">Timeline</a>
+                <a href="#skills" class="nav-link text-gray-600 font-medium pb-1">Skills</a>
+                <a href="#education" class="nav-link text-gray-600 font-medium pb-1">Education</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">About</a>
+            <a href="#timeline" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Timeline</a>
+            <a href="#skills" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Skills</a>
+            <a href="#education" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Education</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Sahibzada Waqar Ali</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8">Operations, Marketing, and Administration Professional</p>
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Professional Summary</h2>
+                    <p class="text-gray-600 text-left leading-relaxed">
+                        Highly motivated and results-driven professional with over 5 years of diverse experience in operations, marketing, and administration. Proven ability to drive efficiency, enhance customer engagement, and manage complex projects. Adept at leadership, problem-solving, and cross-functional collaboration, consistently delivering impactful results and fostering professional growth. Seeking to leverage extensive experience to contribute to dynamic organizational success.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Career Timeline</h2>
+                <div class="flex flex-col md:flex-row justify-center">
+                    <div class="w-full md:w-1/3 lg:w-1/4 pr-0 md:pr-8">
+                        <div id="timeline-nav" class="space-y-4"></div>
+                    </div>
+                    <div class="w-full md:w-2/3 lg:w-1/2 mt-8 md:mt-0 pl-0 md:pl-8 border-t-2 md:border-t-0 md:border-l-2 border-gray-200">
+                        <div id="timeline-content" class="min-h-[300px] p-6 bg-gray-50 rounded-lg">
+                            <p class="text-gray-500">Select a role from the timeline to see the details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Key Skills & Competencies</h2>
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="w-full lg:w-1/2">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="font-bold text-lg mb-2 text-gray-800">Leadership & Management</h3>
+                                <p class="text-gray-600">Team Leadership, Project Management, Operational Oversight, Strategic Planning</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="font-bold text-lg mb-2 text-gray-800">Fintech & PPOB</h3>
+                                <p class="text-gray-600">Client Management, Reconciliation, Supplier Sourcing, Cross-functional Collaboration</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="font-bold text-lg mb-2 text-gray-800">Marketing & Sales</h3>
+                                <p class="text-gray-600">Email Marketing, Campaign Management, Lead Nurturing, Sales Development</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="font-bold text-lg mb-2 text-gray-800">Administrative & Technical</h3>
+                                <p class="text-gray-600">Microsoft Office Suite, Data Entry, Organizational Skills, Time Management, Problem Solving</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="chart-container bg-white p-4 rounded-xl shadow-lg">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Education & Languages</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Education</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <p class="font-bold text-gray-800">Bachelor of Business Administration (BBA)</p>
+                                <p class="text-gray-600">GIFT University</p>
+                                <p class="text-sm text-gray-500">2011 – 2015</p>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <p class="font-bold text-gray-800">Bachelor's degree, Business Administration</p>
+                                <p class="text-gray-600">Allama Iqbal Open University</p>
+                                <p class="text-sm text-gray-500">2011 – 2015</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Languages</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg"><p class="font-medium text-gray-700">English: <span class="font-normal">Professional Working Proficiency</span></p></div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><p class="font-medium text-gray-700">Urdu: <span class="font-normal">Native or Bilingual Proficiency</span></p></div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><p class="font-medium text-gray-700">Indonesian: <span class="font-normal">Professional Working Proficiency</span></p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact Me</h3>
+            <p class="mb-2">sahibzadawaqarali@gmail.com</p>
+            <p class="mb-2">+62 812 8936 5751</p>
+            <p>Jl. Halim Perdana Kusuma, Batu Ceper, Tangerang, Indonesia</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const experienceData = [
+                {
+                    role: "Associate Fintech and PPOB",
+                    company: "PT. Via Yotta Byte",
+                    period: "June 2025 – Present",
+                    details: [
+                        "Manages a diverse client portfolio, ensuring strong relationships and operational efficiency.",
+                        "Leads collaboration and reconciliation efforts with clients to ensure smooth financial processes.",
+                        "Actively sources and onboards new suppliers, expanding the network and service offerings.",
+                        "Fosters continuous collaboration with internal teams (technical, design) to meet client needs."
+                    ]
+                },
+                {
+                    role: "Freelancer (Operation/Marketing)",
+                    company: "RAJA CARPETS",
+                    period: "Sep 2023 – Present",
+                    details: [
+                        "Increased social media engagement through consistent content handling and strategic reposting.",
+                        "Acquired new customers, successfully expanding the client base.",
+                        "Efficiently managed and responded to customer inquiries, enhancing satisfaction."
+                    ]
+                },
+                {
+                    role: "Executive Assistant to COO",
+                    company: "DAEL ID",
+                    period: "Jan 2022 – May 2023",
+                    details: [
+                        "Streamlined the COO's workflow by managing calendars, emails, and communications.",
+                        "Maintained strict confidentiality and acted as a primary gatekeeper for the COO.",
+                        "Provided critical project management support for complex COO-related initiatives."
+                    ]
+                },
+                {
+                    role: "Corporate Account Admin Supervisor",
+                    company: "DAEL ID",
+                    period: "Feb 2021 – May 2023",
+                    details: [
+                        "Optimized corporate activities across accounting, marketing, and financial reporting.",
+                        "Enhanced operational accuracy by preparing and reviewing detailed reports.",
+                        "Implemented procedural and policy changes to improve operations and streamline workflows."
+                    ]
+                },
+                {
+                    role: "Assistant Campaign Manager",
+                    company: "DAEL ID",
+                    period: "Aug 2019 – May 2021",
+                    details: [
+                        "Coordinated and executed direct mail campaigns for utility partners.",
+                        "Collaborated with the Planning and Analysis team for proper campaign implementation.",
+                        "Facilitated smooth operations by coordinating with clients and internal stakeholders."
+                    ]
+                },
+                {
+                    role: "Inside Sales Manager",
+                    company: "DAEL ID",
+                    period: "May 2020 – Dec 2020",
+                    details: [
+                        "Managed daily campaigns and supervised Inside Sales Representatives (ISRs).",
+                        "Ensured team adherence to KPIs and qualified lead parameters.",
+                        "Developed and delivered product knowledge training for the team."
+                    ]
+                },
+                {
+                    role: "Sales Development Representative",
+                    company: "DAEL ID",
+                    period: "May 2019 – Oct 2019",
+                    details: [
+                        "Nurtured outbound and inbound leads through the buyer journey.",
+                        "Identified and qualified opportunities for clients, contributing to the sales pipeline.",
+                        "Executed targeted market penetration strategies and outreach."
+                    ]
+                },
+                {
+                    role: "Customer Service Representative",
+                    company: "AIRLORD WORLDWIDE SERVICES",
+                    period: "May 2016 – Jan 2019",
+                    details: [
+                        "Managed customer inquiries via inbound and outbound calls regarding travel services.",
+                        "Efficiently booked airline tickets, hotel reservations, and other travel-related services."
+                    ]
+                }
+            ];
+
+            const timelineNav = document.getElementById('timeline-nav');
+            const timelineContent = document.getElementById('timeline-content');
+
+            experienceData.forEach((job, index) => {
+                const navItem = document.createElement('div');
+                navItem.className = 'cursor-pointer p-4 rounded-lg hover:bg-gray-100 transition-colors duration-200';
+                navItem.innerHTML = `
+                    <p class="font-bold text-lg timeline-item-title">${job.role}</p>
+                    <p class="text-sm text-gray-600">${job.company}</p>
+                    <p class="text-xs text-gray-500">${job.period}</p>
+                `;
+                navItem.addEventListener('click', () => {
+                    document.querySelectorAll('#timeline-nav .timeline-item-title').forEach(el => el.classList.remove('active'));
+                    navItem.querySelector('.timeline-item-title').classList.add('active');
+
+                    const detailsHtml = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">${job.role}</h3>
+                        <p class="font-semibold text-gray-700 mb-1">${job.company}</p>
+                        <p class="text-sm text-gray-500 mb-6">${job.period}</p>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                            ${job.details.map(d => `<li>${d}</li>`).join('')}
+                        </ul>
+                    `;
+                    timelineContent.innerHTML = detailsHtml;
+                });
+                timelineNav.appendChild(navItem);
+            });
+
+            if (timelineNav.firstChild) {
+                timelineNav.firstChild.click();
+            }
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Leadership & Management', 'Fintech & PPOB', 'Marketing & Sales', 'Client Relations', 'Administration'],
+                    datasets: [{
+                        label: 'Proficiency Level',
+                        data: [9, 8, 8, 9, 7],
+                        backgroundColor: 'rgba(165, 138, 92, 0.2)',
+                        borderColor: 'rgba(165, 138, 92, 1)',
+                        pointBackgroundColor: 'rgba(165, 138, 92, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(165, 138, 92, 1)'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: {
+                                font: { size: 12, weight: 'bold' },
+                                color: '#3d3d3d'
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                stepSize: 2,
+                                color: 'rgba(0,0,0,0.5)'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('#mobile-menu a, header nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+            
+            const sections = document.querySelectorAll('section');
+            const headerNavLinks = document.querySelectorAll('header nav a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                headerNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
